@@ -1,0 +1,49 @@
+/* YCBN Academy — custom styles on top of Tailwind */
+
+html { scroll-behavior: smooth; }
+
+/* --- Accessibility: visible keyboard focus -------------------------------
+   The Tailwind engine strips base button/input outlines only if we remove
+   them, so the browser default is still present — this gives keyboard users
+   a clearly branded ring instead of the default, and never shows on mouse
+   clicks. `:focus-visible` is supported in all current browsers. */
+:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Dark surfaces (sidebar, footer): light ring for contrast */
+.bg-ink-900 :focus-visible,
+footer :focus-visible {
+  outline-color: #7dd3fc;
+}
+
+/* Skip link target should not show a ring when focused programmatically */
+[tabindex="-1"]:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* NOTE: the component classes (.card, .btn, .input, .label, .table-app,
+   .progress-*, .level-*) are Tailwind @apply classes and are therefore defined
+   in includes/head_assets.php inside <style type="text/tailwindcss">, where the
+   Tailwind engine compiles them. @apply does NOT work inside a plain external
+   stylesheet like this one, so keep only plain CSS here. */
+
+/* Certificate */
+.certificate-frame {
+  border: 8px double #0284c7;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+}
+
+@media print {
+  header, footer, nav, .no-print { display: none !important; }
+  .certificate-frame { box-shadow: none !important; }
+}
